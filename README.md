@@ -14,11 +14,11 @@ keeps financial logic in the backend.
 
 ## Screenshots
 
-![Dashboard overview](docs/screenshots/dashboard.png)
+![Dashboard overview](screenshots/dashboard.png)
 
-![Transaction review](docs/screenshots/transactions.png)
+![Transaction review](screenshots/transactions.png)
 
-![Wealth tracking](docs/screenshots/wealth.png)
+![Wealth tracking](screenshots/wealth.png)
 
 ## What It Does
 
@@ -51,7 +51,8 @@ keeps financial logic in the backend.
 ```text
 backend/   NestJS API, migrations, CSV ingestion, categorization, analytics
 frontend/  React/Vite app, reusable UI components, dashboard workflows
-docs/      Architecture notes, data model decisions, samples, screenshots
+samples/   Synthetic CSV files that can be imported for local testing
+screenshots/ Synthetic UI screenshots used by this README
 ```
 
 ## Quick Start
@@ -111,14 +112,14 @@ npm run dev
 A synthetic ZKB-style statement is available at:
 
 ```text
-docs/samples/zkb-demo-statement.csv
+samples/zkb-demo-statement.csv
 ```
 
 Upload it from the Import screen, or send it directly to the API:
 
 ```bash
 curl -X POST http://localhost:3000/imports/bank/zkb \
-  -F "file=@docs/samples/zkb-demo-statement.csv"
+  -F "file=@samples/zkb-demo-statement.csv"
 ```
 
 The sample contains only fictional merchants, generic household members, and
@@ -163,19 +164,13 @@ TypeORM `synchronize` for this app.
 
 - Keep real CSV exports out of git.
 - Keep SQLite databases, WAL files, and local backups out of git.
-- Use synthetic data for screenshots, docs, samples, tests, and seed data.
+- Use synthetic data for screenshots, samples, tests, and seed data.
 - Do not commit employer names, insurance numbers, personnel numbers, or raw
   pension certificate text.
 - Prefer explicit editable records over opaque automation for financial data.
 
-## Documentation
+## Public Snapshot
 
-Useful starting points:
-
-- [Architecture](docs/architecture.md)
-- [API notes](docs/api.md)
-- [Database model](docs/database.md)
-- [Frontend design system](docs/frontend-design-system.md)
-- [ZKB ingestion](docs/ingestion-zkb.md)
-- [Planning and analytics](docs/planning-analytics.md)
-- [Local server deployment](docs/deployment-local-server.md)
+This public snapshot intentionally excludes internal project notes and planning
+documents. The tracked files are enough to install, run, inspect, and test the
+application locally.
