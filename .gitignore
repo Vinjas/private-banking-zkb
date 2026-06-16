@@ -1,0 +1,13 @@
+.vite-cache/
+
+.idea/
+node_modules/
+dist/
+
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+AGENTS.md
+docs/
